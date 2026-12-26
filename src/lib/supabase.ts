@@ -1,6 +1,15 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim()
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey)
+/**
+ * The public website can run before the Orca database is provisioned.
+ * Keep the client unavailable until both public Supabase settings exist.
+ * Private/authenticated routes must check isSupabaseConfigured before use.
+ */
+export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey)
+
+export const supabase = isSupabaseConfigured
+    ? createClient(supabaseUrl!, supabaseAnonKey!)
+    : (null as unknown as SupabaseClient)
