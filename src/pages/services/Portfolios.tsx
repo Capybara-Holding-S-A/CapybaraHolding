@@ -45,6 +45,7 @@ export function Portfolios() {
 
     const containerRef = useRef<HTMLDivElement>(null);
     const [iframeScale, setIframeScale] = useState(1);
+    const [iframeRequested, setIframeRequested] = useState(false);
 
     useEffect(() => {
         if (!containerRef.current) return;
@@ -143,7 +144,7 @@ export function Portfolios() {
                             {PORTFOLIO_MODELS.map((model) => (
                                 <button
                                     key={model.id}
-                                    onClick={() => setActiveModelId(model.id)}
+                                    onClick={() => { setActiveModelId(model.id); setIframeRequested(false); }}
                                     className={`flex items-center gap-2 px-6 py-3 rounded-full font-bold transition-all duration-300 ${activeModelId === model.id
                                         ? "bg-primary text-white shadow-lg shadow-primary/30 scale-105"
                                         : "bg-white text-text-muted border border-black/5 hover:border-primary/30 hover:text-primary hover:-translate-y-1 shadow-sm"
@@ -206,18 +207,29 @@ export function Portfolios() {
                                     <div ref={containerRef} className="w-full bg-[#FAFAFA] relative overflow-hidden" style={{ aspectRatio: '16/10' }}>
                                         {activeModel.type === "iframe" ? (
                                             <div className="w-full h-full relative overflow-hidden">
-                                                <iframe
-                                                    key={activeModel.id}
-                                                    src={activeModel.realLink}
-                                                    className="absolute top-0 left-0 border-none pointer-events-auto bg-white origin-top-left"
-                                                    style={{
-                                                        width: '1440px',
-                                                        height: '900px', // 16:10 para 1440px width
-                                                        transform: `scale(${iframeScale})`,
-                                                    }}
-                                                    title={activeModel.name}
-                                                    loading="lazy"
-                                                />
+                                                {iframeRequested ? (
+                                                    <iframe
+                                                        key={activeModel.id}
+                                                        src={activeModel.realLink}
+                                                        className="absolute top-0 left-0 border-none pointer-events-auto bg-white origin-top-left"
+                                                        style={{
+                                                            width: '1440px',
+                                                            height: '900px',
+                                                            transform: `scale(${iframeScale})`,
+                                                        }}
+                                                        title={activeModel.name}
+                                                        loading="lazy"
+                                                        referrerPolicy="strict-origin-when-cross-origin"
+                                                    />
+                                                ) : (
+                                                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-linear-to-br from-[#F8FAFC] to-[#E8EEF2] p-6 text-center">
+                                                        <Monitor size={36} className="text-primary" />
+                                                        <p className="max-w-sm text-sm text-text-muted">A demonstração carrega somente quando você solicitar.</p>
+                                                        <button type="button" onClick={() => setIframeRequested(true)} className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-md transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                                                            Carregar demonstração
+                                                        </button>
+                                                    </div>
+                                                )}
                                             </div>
                                         ) : (
                                             <div className="w-full h-full flex flex-col pt-8 px-8 gap-6 bg-linear-to-br from-[#F8FAFC] to-[#F1F5F9] animate-pulse">
