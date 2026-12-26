@@ -1,6 +1,7 @@
 import { useEffect } from "react"
 import { Navbar } from "@/components/layout/Navbar"
 import { Footer } from "@/components/layout/Footer"
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat"
 import { Home as HomeContent } from "@/pages/Home"
 import { useStore } from "@/lib/store"
 import { SistemasCRM } from "@/pages/services/SistemasCRM"
@@ -44,6 +45,7 @@ const PublicLayout = () => (
             <Outlet />
         </main>
         <Footer />
+        <WhatsAppFloat />
     </div>
 )
 
