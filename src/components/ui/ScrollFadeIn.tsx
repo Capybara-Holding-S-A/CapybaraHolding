@@ -1,5 +1,4 @@
 import * as React from "react"
-import { motion, useInView } from "framer-motion"
 
 interface ScrollFadeInProps {
     children: React.ReactNode
@@ -18,22 +17,42 @@ export function ScrollFadeIn({
     className = "",
     once = true,
 }: ScrollFadeInProps) {
-    const ref = React.useRef(null)
-    const isInView = useInView(ref, { once, margin: "-10% 0px" })
+    const ref = React.useRef<HTMLDivElement>(null)
+    const [isVisible, setIsVisible] = React.useState(false)
+
+    React.useEffect(() => {
+        const element = ref.current
+        if (!element) return
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+            setIsVisible(true)
+            return
+        }
+
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                setIsVisible(true)
+                if (once) observer.unobserve(entry.target)
+            } else if (!once) {
+                setIsVisible(false)
+            }
+        }, { rootMargin: "-10% 0px" })
+
+        observer.observe(element)
+        return () => observer.disconnect()
+    }, [once])
 
     return (
-        <motion.div
+        <div
             ref={ref}
-            initial={{ opacity: 0, y: yOffset }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: yOffset }}
-            transition={{
-                duration,
-                delay,
-                ease: [0.25, 0.1, 0.25, 1], // Custom ease for an elegant feel
-            }}
-            className={className}
+            className={`scroll-fade-in ${isVisible ? "is-visible" : ""} ${className}`}
+            style={{
+                "--scroll-fade-delay": `${delay}s`,
+                "--scroll-fade-duration": `${duration}s`,
+                "--scroll-fade-offset": `${yOffset}px`,
+            } as React.CSSProperties}
         >
             {children}
-        </motion.div>
+        </div>
     )
 }
