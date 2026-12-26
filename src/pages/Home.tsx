@@ -299,6 +299,8 @@ export function Home() {
                                             <img
                                                 src="/atlantis-preview.png"
                                                 alt="Terapia Quântica Website"
+                                                loading="lazy"
+                                                decoding="async"
                                                 className="w-full h-full object-cover object-top scale-[1.01] group-hover:scale-105 transition-transform duration-[4s] ease-out"
                                             />
                                         </div>
@@ -332,7 +334,7 @@ export function Home() {
                     <ScrollFadeIn>
                         <div className="bg-bg rounded-3xl p-8 md:p-14 border border-primary/10 flex flex-col md:flex-row gap-12 items-center shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)]">
                             <div className="w-32 h-32 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-white shadow-xl shrink-0 relative">
-                                <img src="https://github.com/vihisantos.png" alt="Vitor Santos - Especialista Tech" className="w-full h-full object-cover" />
+                                <img src="https://github.com/vihisantos.png" alt="Vitor Santos - Especialista Tech" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                                 <div className="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-full"></div>
                             </div>
                             <div>

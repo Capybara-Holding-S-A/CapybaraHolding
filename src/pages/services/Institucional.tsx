@@ -9,6 +9,7 @@ import { Helmet } from "react-helmet-async"
 export function Institucional() {
     const containerRef = useRef<HTMLDivElement>(null);
     const [iframeScale, setIframeScale] = useState(1);
+    const [iframeRequested, setIframeRequested] = useState(false);
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -200,17 +201,28 @@ export function Institucional() {
                                 {/* Inner App UI Simulate (Now Real Iframe with Scale Hack) */}
                                 <div ref={containerRef} className="relative aspect-16/10 bg-[#FAFAFA] flex flex-col overflow-hidden">
                                     <div className="w-full h-full relative overflow-hidden">
-                                        <iframe
-                                            src="https://vihisantos.github.io/site_institucional/"
-                                            className="absolute top-0 left-0 border-none pointer-events-auto bg-white origin-top-left"
-                                            style={{
-                                                width: '1440px',
-                                                height: '900px',
-                                                transform: `scale(${iframeScale})`,
-                                            }}
-                                            title="Site Institucional"
-                                            loading="lazy"
-                                        />
+                                        {iframeRequested ? (
+                                            <iframe
+                                                src="https://vihisantos.github.io/site_institucional/"
+                                                className="absolute top-0 left-0 border-none pointer-events-auto bg-white origin-top-left"
+                                                style={{
+                                                    width: '1440px',
+                                                    height: '900px',
+                                                    transform: `scale(${iframeScale})`,
+                                                }}
+                                                title="Site Institucional"
+                                                loading="lazy"
+                                                referrerPolicy="strict-origin-when-cross-origin"
+                                            />
+                                        ) : (
+                                            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-linear-to-br from-[#F8FAFC] to-[#E8EEF2] p-6 text-center">
+                                                <Globe size={36} className="text-primary" />
+                                                <p className="max-w-sm text-sm text-text-muted">A demonstração interativa carrega somente quando você solicitar.</p>
+                                                <button type="button" onClick={() => setIframeRequested(true)} className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-md transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                                                    Carregar demonstração
+                                                </button>
+                                            </div>
+                                        )}
                                     </div>
                                 </div>
                             </div>
