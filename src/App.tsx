@@ -20,7 +20,7 @@ const GarantiasContratuais = lazy(() => import("@/pages/legal/GarantiasContratua
 const Contato = lazy(() => import("@/pages/Contato").then(m => ({ default: m.Contato })))
 const TerapiaQuanticaCase = lazy(() => import("@/pages/cases/TerapiaQuantica").then(m => ({ default: m.TerapiaQuanticaCase })))
 
-// Orca, authentication and client modules stay out of the public entry bundle.
+// The private admin portal, authentication and client area stay out of the public entry bundle.
 const AppLayout = lazy(() => import("@/components/admin-layout/AdminLayout"))
 const Dashboard = lazy(() => import("@/pages/admin/Dashboard"))
 const ClientsPage = lazy(() => import("@/pages/admin/Clients"))
