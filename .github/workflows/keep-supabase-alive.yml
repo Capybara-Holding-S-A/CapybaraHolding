@@ -1,0 +1,16 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # Run at midnight UTC every day
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase Health Endpoint
+        run: curl -s "https://klsbdtsuxhjdovrlqyyx.supabase.co/auth/v1/health" > /dev/null
+        
+      - name: Log Success
+        run: echo "Successfully pinged Supabase to keep the free tier project active!"
