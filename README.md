@@ -1,14 +1,14 @@
-# Orca (Dev Studio OS)
+# Capybara Digital
 
 <p align="center">
-  <strong>Sistema interno de gestao para estúdio de desenvolvimento.</strong>
+  <strong>A vitrine digital da Capybara Holding, uma softhouse focada em criar soluções sob medida para negócios.</strong>
   <br>
-  Gerenciamento de clientes, projetos, pagamentos, orcamentos,
+  Apresentação de serviços, projetos, portfólios e soluções digitais,
   <br>
-  contratos e horas de trabalho.
+  com atendimento comercial direto pelo WhatsApp.
   <br><br>
-  <a href="https://capybara-holding-vih-santos-projects.vercel.app" target="_blank">
-    <strong>Acessar aplicação na Vercel</strong>
+  <a href="https://capybara-holding-vih-santos-projects.vercel.app" target="_blank" rel="noopener noreferrer">
+    <strong>Acessar o site</strong>
   </a>
 </p>
 
@@ -16,56 +16,101 @@
   <img src="https://img.shields.io/badge/React%2018-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 18">
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
   <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase">
-  <img src="https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma">
 </p>
 
 ---
 
-## Sobre
+## Sobre o projeto
 
-**Orca (Dev Studio OS)** e o sistema interno 100% privado da Capybara Holding para gestao do estúdio de desenvolvimento. Gerencia clientes, projetos de software, pagamentos, orcamentos, contratos e horas de trabalho em uma unica plataforma.
+**Capybara Digital** é a presença comercial e vitrine de soluções da **Capybara Holding**, uma empresa de desenvolvimento de software (softhouse).
 
----
+O site apresenta os serviços e projetos da empresa e funciona como ponto de contato para clientes interessados em criar ou modernizar sua presença digital. A proposta é aproximar empresas e profissionais de soluções bem planejadas, com design, tecnologia e desenvolvimento sob medida.
 
-## Tech Stack
+Este repositório também contém as áreas privadas de administração e de clientes, que dão suporte à operação da empresa. Essas áreas são distintas da vitrine pública e dependem da configuração dos serviços de dados e autenticação.
 
-| Tecnologia | Proposito |
+## Soluções apresentadas
+
+- **Sites institucionais:** presença digital profissional, responsiva e orientada à conversão.
+- **Portfólios profissionais:** experiências personalizadas para apresentar trabalhos, serviços e projetos.
+- **Sistemas e CRMs sob medida:** ferramentas para organizar processos e automatizar rotinas de negócio.
+- **Templates e soluções digitais:** bases modernas que podem ser adaptadas à identidade e às necessidades de cada cliente.
+- **Projetos e cases:** demonstrações de trabalhos e soluções desenvolvidas pela Capybara Holding.
+
+O contato comercial e a solicitação de orçamento são direcionados ao WhatsApp da empresa.
+
+## Áreas da plataforma
+
+| Área | Finalidade |
 |---|---|
-| **React 18** | Biblioteca de interface |
-| **TypeScript** | Tipagem estatica |
-| **Vite** | Build tool e dev server |
-| **Tailwind CSS v4** | Estilizacao |
-| **Prisma** | ORM para PostgreSQL |
-| **Supabase** | Banco de dados |
-| **Radix UI** | Componentes acessiveis |
-| **Framer Motion** | Animacoes |
-| **Recharts** | Graficos e metricas |
-| **React Helmet Async** | SEO |
-| **React PDF** | Geracao de documentos PDF |
-| **React Day Picker** | Calendario |
-| **Sonner** | Notificacoes |
-| **next-themes** | Dark mode |
-| **hCaptcha** | Seguranca |
+| Site público | Apresentar a empresa, seus serviços, projetos e canais de contato. |
+| Administração | Apoiar a gestão interna de clientes, projetos, contratos, orçamentos, pagamentos e outras rotinas. |
+| Área do cliente | Disponibilizar uma área privada para acompanhamento e relacionamento com clientes. |
 
----
+As rotas privadas exigem autenticação e configuração do Supabase. Quando essa configuração não está disponível, o site público continua funcionando e as áreas privadas exibem uma mensagem de indisponibilidade.
 
-## Funcionalidades
+## Tecnologias
 
-- Gestao de clientes e projetos
-- Controle de horas trabalhadas
-- Emissao de orcamentos em PDF
-- Contratos digitais
-- Controle de pagamentos
-- Dashboard com metricas e graficos
-- Dark/Light mode
-- Autenticacao segura com hCaptcha
+| Tecnologia | Utilização |
+|---|---|
+| **React 18** | Construção da interface |
+| **TypeScript** | Tipagem estática |
+| **Vite** | Desenvolvimento e build |
+| **Tailwind CSS v4** | Estilização |
+| **Supabase** | Banco de dados e autenticação das áreas privadas |
+| **Prisma** | ORM e camada de acesso a dados |
+| **Radix UI** | Componentes acessíveis |
+| **React Router** | Navegação e rotas |
+| **Zustand** | Gerenciamento de estado |
+| **Recharts** | Gráficos e indicadores |
+| **React PDF** | Geração de documentos PDF |
+| **React Helmet Async** | Metadados por página |
+| **Sonner** | Notificações |
+| **hCaptcha** | Proteção de formulários |
 
----
+## Executar localmente
 
-<p align="center">
-  <br>
-  <sub>Desenvolvido por <a href="https://capybaraholding.com.br" target="_blank"><strong>Capybara Holding</strong></a></sub>
-  <br>
-  <sub>100% privado — uso interno exclusivo.</sub>
-</p>
+Pré-requisitos: Node.js e npm.
+
+```bash
+git clone https://github.com/Capybara-Holding-S-A/CapybaraHolding.git
+cd CapybaraHolding
+npm install
+npm run dev
+```
+
+Para validar o projeto e gerar a versão de produção:
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+### Configuração das áreas privadas
+
+O site público pode ser executado sem credenciais do Supabase. Para habilitar autenticação, administração e área do cliente, configure as variáveis de ambiente do Supabase utilizadas pelo projeto no ambiente local ou na plataforma de deploy.
+
+Não inclua chaves privadas ou segredos no repositório.
+
+## Estrutura do projeto
+
+```text
+src/
+├── components/   # Componentes compartilhados e layouts
+├── lib/          # Configurações, serviços e estado
+├── pages/
+│   ├── admin/    # Área administrativa
+│   ├── client/   # Área do cliente
+│   ├── legal/    # Páginas legais
+│   ├── public/   # Páginas públicas de autenticação
+│   └── services/ # Páginas de serviços e soluções
+└── App.tsx       # Rotas e composição principal
+```
+
+## Empresa
+
+Desenvolvido e mantido pela **[Capybara Holding](https://capybaraholding.com.br)**.
+
+**Capybara Digital** é o nome da plataforma/vitrine digital; Capybara Holding é a empresa responsável pelo projeto.
