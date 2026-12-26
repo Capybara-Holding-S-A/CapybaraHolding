@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { isSupabaseConfigured } from './supabase-config'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim()
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
@@ -8,7 +9,7 @@ const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
  * Keep the client unavailable until both public Supabase settings exist.
  * Private/authenticated routes must check isSupabaseConfigured before use.
  */
-export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey)
+export { isSupabaseConfigured }
 
 export const supabase = isSupabaseConfigured
     ? createClient(supabaseUrl!, supabaseAnonKey!)
