@@ -26,8 +26,8 @@ const reactTemplates: Template[] = [
         name: "Clínica Saúde+",
         niche: "Saúde & Bem-estar",
         description: "Landing page para clínicas com agendamento via WhatsApp e depoimentos de pacientes.",
-        price: 1497,
-        installmentPrice: "12x R$ 149",
+        price: 470,
+        installmentPrice: "valor único",
         demoUrl: "https://vihisantos.github.io/template-clinica-saude-react/",
         color: "from-emerald-400 to-teal-600",
         badge: "Mais Vendido",
@@ -42,8 +42,8 @@ const reactTemplates: Template[] = [
         name: "Advogado Jurídico",
         niche: "Advocacia",
         description: "Site profissional para escritórios de advocacia com área de atuação e formulário de contato.",
-        price: 1497,
-        installmentPrice: "12x R$ 149",
+        price: 470,
+        installmentPrice: "valor único",
         demoUrl: "https://vihisantos.github.io/template-advogado-juridico-react/",
         color: "from-slate-400 to-gray-700",
         tags: ["React + Vite", "Formulário", "SEO"],
@@ -57,8 +57,8 @@ const reactTemplates: Template[] = [
         name: "Restaurante Delivery",
         niche: "Gastronomia",
         description: "Cardápio digital com pedidos pelo WhatsApp e galeria de fotos do restaurante.",
-        price: 1497,
-        installmentPrice: "12x R$ 149",
+        price: 470,
+        installmentPrice: "valor único",
         demoUrl: "https://vihisantos.github.io/template-restaurante-delivery-react/",
         color: "from-orange-400 to-red-600",
         tags: ["React + Vite", "Cardápio Digital", "WhatsApp"],
@@ -72,8 +72,8 @@ const reactTemplates: Template[] = [
         name: "Fotógrafo Criativo",
         niche: "Fotografia",
         description: "Portfólio elegante para fotógrafos com galeria de projetos e depoimentos.",
-        price: 1497,
-        installmentPrice: "12x R$ 149",
+        price: 470,
+        installmentPrice: "valor único",
         demoUrl: "https://vihisantos.github.io/template-fotografo-criativo-react/",
         color: "from-purple-400 to-pink-600",
         tags: ["React + Vite", "Galeria", "Lightbox"],
@@ -87,8 +87,8 @@ const reactTemplates: Template[] = [
         name: "Loja Produto Único",
         niche: "E-commerce",
         description: "Landing page para produto único com checkout integrado e contagem regressiva.",
-        price: 1497,
-        installmentPrice: "12x R$ 149",
+        price: 470,
+        installmentPrice: "valor único",
         demoUrl: "https://vihisantos.github.io/template-loja-produto-unico-react/",
         color: "from-yellow-400 to-amber-600",
         badge: "Alta Conversão",
@@ -103,8 +103,8 @@ const reactTemplates: Template[] = [
         name: "Agência Digital",
         niche: "Agência",
         description: "Site institucional para agências com serviços, equipe e formulário de propostas.",
-        price: 1497,
-        installmentPrice: "12x R$ 149",
+        price: 470,
+        installmentPrice: "valor único",
         demoUrl: "https://vihisantos.github.io/template-agencia-empresa-react/",
         color: "from-blue-400 to-indigo-600",
         tags: ["React + Vite", "Formulário", "SEO"],
@@ -228,7 +228,7 @@ function TemplateCard({ template, index }: { template: Template; index: number }
                         <span className="text-2xl font-extrabold text-white">
                             R$ {template.price.toLocaleString('pt-BR')}
                         </span>
-                        <div className="text-[10px] text-white/40 mb-0.5">ou {template.installmentPrice} no cartão</div>
+                        <div className="text-[10px] text-white/40 mb-0.5">{template.installmentPrice}</div>
                     </div>
 
                     <div className="flex gap-2">
@@ -305,7 +305,7 @@ export function Catalogo() {
                             Templates
                         </span>
                     </h1>
-                    <p className="text-lg text-white/60 mb-12 font-light">Escolha o template ideal para o seu nicho e deixe a tecnologia com a gente.</p>
+                    <p className="text-lg text-white/60 mb-12 font-light">Templates a partir de R$ 470 e landing page sob medida a partir de R$ 700.</p>
 
                     <div className="flex flex-col sm:flex-row items-center gap-4 max-w-2xl mx-auto">
                         <div className="relative flex-1 w-full">
